@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101027"><title>岁时手帐 · 四季工作日历</title><link rel="stylesheet" href="style.css"><script defer src="calendar.js"></script></head>
+<body><div class="desk"><div class="skyworld" aria-hidden="true"><img id="landscape" alt=""><div class="sky-shade"></div></div>
+<header class="mast"><div class="brand"><i class="star-logo" aria-hidden="true"></i><strong>岁时手帐</strong><span>工作日历</span></div><nav aria-label="主导航"><a href="#calendar">月历</a><a href="#plans">工作计划</a><button id="showStickers" class="ink"><i class="mini-spark" aria-hidden="true"></i>贴纸盒</button></nav></header>
+<main>
+<section class="cover" aria-labelledby="monthTitle">
+<div class="cover-copy"><div class="year-line"><span id="year"></span><i></i><span id="seasonWord"></span></div>
+<div class="month-name"><canvas id="monthPixels" width="24" height="14" aria-hidden="true"></canvas><div><h1 id="monthTitle"></h1><div id="english" lang="en"></div></div></div></div>
+<div class="scene-caption"><i class="mini-spark" aria-hidden="true"></i><span id="scene"></span></div>
+</section>
+<div class="season-nav"><span class="nav-label">季节</span><div id="seasons" role="group" aria-label="翻到对应季节"></div></div>
+<div class="spread">
+<section id="calendar" class="sheet month-sheet"><div class="sheet-head"><div><div class="eyebrow" id="monthCode"></div><h2 class="view-title"><button id="monthView" aria-pressed="true">月历手记</button><span aria-hidden="true">/</span><button id="collageView" aria-pressed="false">月度拼贴</button></h2></div><div class="turn"><button id="prev" aria-label="上个月">‹</button><button id="today">今天</button><button id="next" aria-label="下个月">›</button></div></div>
+<div id="calendarPage"><div class="week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="grid" aria-label="月历日期"></div>
+</div><div id="collagePage" hidden></div><div class="calendar-foot"><span id="summary"></span><span class="today-key"><i></i> 今天</span></div></section>
+<div class="right-rail"><aside class="day-leaf"><div class="day-head"><div><div class="eyebrow" id="dateLabel"></div><h2>当日手记</h2></div><div class="date-seal"><b id="dayNumber"></b><small id="weekday"></small></div></div>
+<form id="noteForm"><label for="note">工作札记</label><textarea id="note" maxlength="3000" placeholder="写下今天的进展或灵感…"></textarea><div class="save-row"><span id="status" role="status"></span><button class="subtle">保存备注</button></div></form>
+<div class="day-section"><h3>当日计划</h3><ul id="dayPlans"></ul></div><div class="day-section"><div class="line"><h3>当日贴纸</h3><button id="addDaySticker" class="subtle">＋ 贴一枚</button></div><div id="dayStickers"></div></div></aside><section class="sticker-slip"><div class="line"><h3>本季贴纸</h3><button id="allStickers" class="subtle">打开贴纸盒</button></div><div id="quickStickers"></div></section></div></div>
+<section class="sheet plans" id="plans"><div class="line"><h2>工作计划</h2><span id="pending"></span></div><form id="planForm"><label>计划标题<input id="planName" placeholder="写下要做的事" required maxlength="100"></label><label>截止日期<input id="due" type="date" required></label><button class="ink">添加计划</button></form><ul id="planList"></ul></section>
+</main><footer>岁时手帐　·　记录保存在当前浏览器</footer></div>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="drawer-paper"><div class="line"><div><div class="eyebrow" id="targetDate"></div><h2 id="drawerTitle">我的贴纸盒</h2></div><button id="closeDrawer" class="close" aria-label="关闭贴纸盒">×</button></div>
+<p class="hint">点一枚贴到所选日期。贴好后可拖到其他日期。</p>
+<h3>像素收藏</h3><div id="builtins" class="tray"></div><div class="line upload-head"><h3>我的图片</h3><label class="subtle upload">＋ 上传贴纸<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="upload"></label></div><p id="uploadStatus" role="status"></p><div id="custom" class="tray"></div></div></dialog>
+<p id="toast" role="status" class="toast" hidden></p></body></html>
